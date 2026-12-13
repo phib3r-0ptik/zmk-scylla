@@ -2,16 +2,28 @@
 #include <dt-bindings/zmk/keys.h>
 #include <dt-bindings/zmk/bt.h>
 
+#define AS(key) &auto_shift LS(key) key
+
 / {
+    behaviors {
+        auto_shift: auto_shift {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            flavor = "tap-preferred";
+            tapping-term-ms = <250>;
+            quick-tap-ms = <0>;
+            bindings = <&kp>, <&kp>;
+        };
+    };
     keymap {
         compatible = "zmk,keymap";
 
         default_layer { // Base layer
             bindings = <
                 &kp GRAVE   &kp N1      &kp N2      &kp N3      &kp N4      &kp N5      &kp N6      &kp N7      &kp N8      &kp N9      &kp N0      &kp BSLH
-                &kp TAB     &kp Q       &kp W       &kp F       &kp P       &kp B       &kp J       &kp L       &kp U       &kp Y       &kp SQT    &kp EQUAL
-                &kp LBKT    &kp A       &kp R       &kp S       &kp T       &kp G       &kp M       &kp N       &kp E       &kp I       &kp O       &kp MINUS
-                &kp RBKT    &kp Z       &kp X       &kp C       &kp D       &kp V       &kp K       &kp H       &kp COMMA   &kp DOT     &kp SEMI    &kp FSLH
+                &kp TAB     AS(Q)       &kp W       &kp E       &kp R       &kp T       &kp Y       &kp U       &kp I       &kp O       &kp P       &kp EQUAL
+                &kp LBKT    &kp A       &kp S       &kp D       &kp F       &kp G       &kp H       &kp J       &kp K       &kp L       &kp SQT    &kp RBKT
+                &kp MINUS   &kp Z       &kp X       &kp C       &kp V       &kp D       &kp N       &kp M       &kp COMMA   &kp DOT     &kp SEMI   &kp FSLH
                                 &kp LCTRL   &mo 2       &kp LSHFT   &kp RSHFT   &kp ESC     &kp RGUI 
                                             &kp LALT    &kp SPACE   &kp BSPC    &kp ENTER
             >;
