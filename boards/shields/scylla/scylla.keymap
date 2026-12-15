@@ -70,6 +70,7 @@
         compatible = "zmk,keymap";
 
         default_layer { // Base layer
+            display-name = "Base";
             bindings = <
                 &kp GRAVE   &kp N1      &kp N2      &kp N3      &kp N4      &kp N5      &kp N6      &kp N7      &kp N8      &kp N9      &kp N0      &kp BSLH
                 &kp TAB     AS(Q)       AS(W)       AS(E)       AS(R)       AS(T)       AS(Y)       AS(U)       AS(I)       AS(O)       AS(P)       &kp EQUAL
@@ -80,7 +81,8 @@
             >;
         };
 
-        layer_1 { // Qwerty layer
+        layer_1 {
+            display-name = "Qwerty"; // Qwerty layer
             bindings = <
                 &kp GRAVE   &kp N1      &kp N2      &kp N3      &kp N4      &kp N5      &kp N6      &kp N7      &kp N8      &kp N9      &kp N0      &kp BSLH
                 &kp TAB     &kp Q       &kp W       &kp E       &kp R       &kp T       &kp Y       &kp U       &kp I       &kp O       &kp P       &kp EQUAL
@@ -91,7 +93,8 @@
             >;
         };
 
-        layer_2 { // Function and Media Keys layer
+        layer_2 {
+            display-name = "Fn"; // Function and Media Keys layer
             bindings = <
                 &kp CAPS      &kp F1      &kp F2      &kp F3      &kp F4      &kp F5      &kp F6      &kp F7      &kp F8      &kp F9      &kp F10     &kp F11
                 &kp C_PREV    &kp C_PP   &kp C_VOL_DN   &kp C_VOL_UP   &kp PG_UP    &kp HOME   &none      &none      &kp PSCRN   &kp PAUS    &none  &kp F12
@@ -102,7 +105,8 @@
             >;
         };
 
-        layer_3 { // Empty layer
+        layer_3 {
+            display-name = "System"; // Empty layer
             bindings = <
                 &bootloader   &sys_reset   &none   &none   &none   &none   &none   &none   &none   &none   &sys_reset   &bootloader
                 &none   &none   &none   &none   &none   &none   &none   &none   &none   &none   &none   &none
