@@ -19,3 +19,12 @@ Flash the correct reset for each microcontroller. Then turn off the keyboards. F
 
 ## Battery Level
 In windows it will only show the battery of the dongle. But if you use a program like this you can get both halves to show their battery: https://github.com/kot149/zmk-battery-center
+
+## Reset Button
+Solder Leg 1 to RST pin on dev-board, and silent leg (diagonally opposite Leg 1) to GND
+ - Single-tap: Reboots the controller normally
+ - Double-tap: Puts controller in bootloader mode
+
+## Battery switch
+Solder the LiPo battery's red (+) wire to the middle pin (common) of the 3-pin slide switch, solder a second piece of wire
+from one outer pin of the switch to the B+ pin on the dev-board.
